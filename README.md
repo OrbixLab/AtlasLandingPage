@@ -241,7 +241,7 @@ python -m http.server 8080
 - **Analítica**: `analytics.js` carga Google Analytics 4 y Microsoft Clarity. Los
   dos IDs están al principio del archivo (buscar `ANALYTICS_ID`); con los valores
   de ejemplo no se carga nada, y en local tampoco. Los eventos propios los manda
-  `script.js`: `click_registro` (botones «Regístrate ahora» hacia el funnel de Kickstarter, presale.atlas-64.com), `descargar_stl`, `click_social`, `click_app`,
+  `script.js`: `click_registro` (botones «Regístrate ahora» hacia el funnel de Kickstarter, presale.atlas-64.com), `descargar_stl`, `video_play` (play en el video promocional), `click_social`, `click_app`,
   `click_juego`, `faq_open` y `section_view` (cada sección con `id` que cruza el
   centro de la pantalla, una vez por página). La política de privacidad (sección 11)
   explica qué se mide.

@@ -173,7 +173,8 @@ ld = {"@context": "https://schema.org", "@graph": [
         "url": SELLER["url"],
         "logo": SITE + "/assets/logo-atlas64-dark.png",
         "email": "admin@wololabs.com",
-        "sameAs": ["https://www.instagram.com/atlas64_/", "https://www.youtube.com/@wololabs"],
+        "sameAs": ["https://www.instagram.com/atlas64_/", "https://www.youtube.com/@WoloLabs",
+                   "https://www.tiktok.com/@wololabs", "https://www.linkedin.com/in/wolo-labs-61b414437/"],
         # La marca y su sitio oficial: para que los buscadores asocien «Atlas 64»
         # con este dominio y no con las tiendas que lo venden
         "brand": {"@type": "Brand", "@id": SITE + "/#marca", "name": "Atlas 64", "alternateName": "Atlas",

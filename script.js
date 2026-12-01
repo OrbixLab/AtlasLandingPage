@@ -345,6 +345,31 @@
     });
   }
 
+  // Videos de YouTube ([data-youtube]): al tocar play, la miniatura se cambia por el
+  // reproductor (youtube-nocookie.com) y el video arranca en la página. Hasta ese
+  // clic no se carga nada de YouTube. El cambio espera un instante para que la
+  // medición de clics de más abajo vea el enlace todavía en su lugar.
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-youtube]"), function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      var id = link.getAttribute("data-youtube");
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
+      frame.title = link.getAttribute("aria-label") || "Video de YouTube";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      var box = document.createElement("div");
+      box.className = link.className + " is-playing";
+      box.appendChild(frame);
+      setTimeout(function () {
+        link.replaceWith(box);
+        frame.focus();
+      }, 0);
+    });
+  });
+
   // Esqueletos de carga: cada imagen se marca con .is-loaded cuando termina (o
   // falla), y el CSS saca el gris que late detrás de las que lo llevan.
   Array.prototype.forEach.call(document.images, function (img) {
@@ -388,6 +413,8 @@
       track("click_registro", where); // registro a la campaña de Kickstarter
     } else if (href.indexOf("AtlasPiecesBase.stl") !== -1) {
       track("descargar_stl", where);
+    } else if (link.hasAttribute("data-youtube")) {
+      track("video_play", { video: link.getAttribute("data-youtube"), page: location.pathname });
     } else if (/instagram\.com|youtube\.com|tiktok\.com|discord\.|linkedin\.com|x\.com/.test(href)) {
       track("click_social", { network: link.hostname.replace(/^www\./, ""), page: location.pathname });
     } else if (/play\.google\.com|testflight\.apple\.com|apps\.apple\.com/.test(href)) {
