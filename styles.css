@@ -452,6 +452,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.2vw, 2.25rem);
+  margin-left: auto; /* junto al selector de idioma, a la derecha */
 }
 
 .topbar__nav a {
@@ -513,6 +514,36 @@ h3 {
     padding-block: 0.85rem;
     border-bottom: 1px solid rgba(29, 29, 29, 0.15);
     font-size: 0.85rem;
+  }
+}
+
+/* Selector de idioma: la misma página en el otro idioma («ES» / «EN»). Va al
+   final de la barra; en el celular, antes del botón del menú, siempre a la vista. */
+.lang-switch {
+  flex: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: clamp(0.7rem, 0.75vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+@media (max-width: 860px) {
+  .lang-switch {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .nav-toggle {
+    order: 2;
   }
 }
 
@@ -743,6 +774,28 @@ h3 {
 .hero--overlay .hero__title--split img:last-child {
   justify-self: end;
   width: clamp(9rem, 31.5vw, 604px);
+}
+
+/* Titulares del hero como texto: las páginas en inglés, hasta que el estudio
+   entregue los SVG en ese idioma. Mismo lugar y color que el SVG. */
+.hero--overlay .hero__title--text {
+  color: #e4e4e4;
+  font-size: clamp(2.2rem, 6.6vw, 8rem);
+  line-height: 1;
+}
+
+.hero--overlay .hero__title--split.hero__title--text {
+  font-size: clamp(2.2rem, 5.4vw, 6.5rem);
+}
+
+/* Cada mitad, centrada en su lado como los dos SVG */
+.hero--overlay .hero__title--split.hero__title--text span {
+  max-width: 6.5em;
+  text-align: center;
+}
+
+.hero--overlay .hero__title--split.hero__title--text span:last-child {
+  justify-self: end;
 }
 
 .hero--overlay .btn {
@@ -1320,6 +1373,39 @@ h3 {
   letter-spacing: 0.02em;
   opacity: 0.8;
 }
+/* La descarga de Atlas Studio, al final de su sección (#creadores; el bloque es #studio), centrada
+   como el botón de las guías. */
+.studio-download {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+.studio-download__head {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+.studio-download .store-row--studio {
+  justify-content: center;
+  margin-top: 1rem;
+}
+/* Debajo de los botones: dónde se crea la cuenta de creador (adentro de Studio). */
+.studio-download__note {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: rgba(242, 242, 242, 0.7);
+  font-size: 0.9rem;
+}
+/* macOS y Linux todavía no tienen instalador: se ven, pero apagados y sin reaccionar. */
+.store-btn--soon {
+  opacity: 0.45;
+  cursor: not-allowed;
+  user-select: none;
+}
+.store-btn--soon:hover {
+  border-color: rgba(242, 242, 242, 0.35);
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .store-btn:hover {
     transform: none;
@@ -1639,6 +1725,10 @@ h3 {
     flex-wrap: nowrap;
     gap: 0.5rem;
   }
+  /* Los tres sistemas no entran en una línea en un teléfono: bajan. */
+  .store-row--studio {
+    flex-wrap: wrap;
+  }
   .store-btn {
     gap: 0.5rem;
     min-height: 3rem;
@@ -1730,6 +1820,29 @@ h3 {
 
 .story__copy .svg-title {
   margin-bottom: clamp(1.5rem, 3.9vw, 4.7rem);
+}
+
+/* Titulares de Sobre nosotros como texto (páginas en inglés, hasta tener los SVG
+   del estudio): el tamaño, el color y la alineación del SVG que reemplazan. */
+.story__title {
+  color: #e4e4e4;
+  font-size: clamp(2.4rem, 5.2vw, 6.25rem);
+  margin-bottom: clamp(1.5rem, 3.9vw, 4.7rem);
+}
+
+.mission__title--text {
+  max-width: 14em;
+  margin-left: auto;
+  color: #e4e4e4;
+  font-size: clamp(1.8rem, 3.4vw, 4rem);
+  line-height: 1.12;
+  text-align: right;
+}
+
+.steps-head__title {
+  max-width: 14em;
+  font-size: clamp(2rem, 4.1vw, 4.9rem);
+  line-height: 1.12;
 }
 
 .story__copy .body-copy {
@@ -1828,6 +1941,11 @@ h3 {
 
   .mission__title img {
     margin-left: 0;
+  }
+
+  .mission__title--text {
+    margin-left: 0;
+    text-align: left;
   }
 
   .mission__photo--bw {
@@ -2044,14 +2162,151 @@ h3 {
   list-style: none;
 }
 .wolo-team li {
-  flex: 0 1 clamp(5.5rem, 7.2vw, 7.5rem);
+  flex: 0 1 clamp(6.75rem, 8.6vw, 9rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.45rem, 0.8vw, 0.75rem);
   padding: clamp(0.6rem, 1vw, 0.9rem);
   border-radius: 14px;
   background: var(--yellow);
+  color: var(--ink);
 }
-.split__copy .wolo-team img {
+/* El nombre es texto, para que se traduzca; el diagrama va debajo */
+.wolo-team__label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1vw, 1.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.wolo-team__art {
+  display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.wolo-team__art .n {
+  fill: currentColor;
+  stroke: none;
+}
+.wolo-team__art .t-dash {
+  stroke-dasharray: 2 2.5;
+}
+.wolo-team__art :is(.n, .t-meridian) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* La ficha de «Jugadores» se mueve en coordenadas del dibujo; sin animación
+   queda en la primera casilla */
+.wolo-team__art .t-token {
+  fill: var(--yellow);
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(8px, 30px);
+}
+
+/* Cada diagrama hace lo que nombra: la red de diseño se conecta de a una línea,
+   el globo de ingeniería gira y una ficha salta de casilla en casilla. */
+@media (prefers-reduced-motion: no-preference) {
+  .wolo-team__card--diseno .t-line {
+    stroke-dasharray: 1;
+    animation: team-draw 6s ease-in-out calc(var(--k) * 0.3s) infinite;
+  }
+  .wolo-team__card--diseno .n:not(.t-core) {
+    animation: team-pop 6s ease-in-out calc(var(--k) * 0.3s) infinite;
+  }
+  .wolo-team__card--diseno .t-core,
+  .wolo-team__card--ingenieria .t-core {
+    animation: team-pulse 2s ease-in-out infinite;
+  }
+  .wolo-team__card--ingenieria .t-meridian {
+    animation: team-spin 4s linear infinite;
+  }
+  .wolo-team__card--ingenieria .t-meridian--b {
+    animation-delay: -2s;
+  }
+  .wolo-team__card--ingenieria .t-blink {
+    animation: team-blink 2.4s ease-in-out calc(var(--k) * 0.6s) infinite;
+  }
+  .wolo-team__card--juego .t-token {
+    animation: team-hop 5s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+}
+@keyframes team-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  25%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes team-pop {
+  0%,
+  100% {
+    transform: scale(0.4);
+  }
+  25%,
+  80% {
+    transform: scale(1);
+  }
+}
+@keyframes team-pulse {
+  50% {
+    transform: scale(1.18);
+  }
+}
+/* Dos meridianos desfasados que se angostan y se abren: el globo parece girar */
+@keyframes team-spin {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.02);
+  }
+}
+@keyframes team-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes team-hop {
+  0%,
+  12% {
+    transform: translate(8px, 30px);
+  }
+  20%,
+  32% {
+    transform: translate(50px, 16px);
+  }
+  40%,
+  52% {
+    transform: translate(92px, 30px);
+  }
+  60%,
+  72% {
+    transform: translate(50px, 93px);
+  }
+  80%,
+  92% {
+    transform: translate(28px, 80px);
+  }
+  100% {
+    transform: translate(8px, 30px);
+  }
 }
 .wolo-cta {
   margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
@@ -3264,88 +3519,6 @@ h3 {
     color: color-mix(in srgb, var(--fg) var(--soft), transparent);
     transition: color 0.6s ease 3.1s;
   }
-}
-
-/* Botones + y − de Módulos */
-.stepper {
-  --step-size: clamp(3rem, 2.5vw, 4.5rem);
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.split__copy > .stepper {
-  justify-content: center;
-  margin-top: clamp(1.5rem, 3vh, 2.25rem);
-}
-/* El + invita a tocarlo: salta, se sacude y vuelve, cada 1,7 s */
-.stepper__btn--nudge {
-  animation: stepper-nudge 1.7s ease-in-out infinite;
-}
-.stepper__btn--nudge:hover,
-.stepper__btn--nudge:focus-visible,
-.stepper__btn--nudge:disabled {
-  animation: none;
-}
-@keyframes stepper-nudge {
-  0%,
-  45%,
-  100% {
-    transform: none;
-  }
-  8% {
-    transform: translateY(-10px);
-  }
-  16% {
-    transform: translateY(0);
-  }
-  22% {
-    transform: rotate(-12deg);
-  }
-  28% {
-    transform: rotate(10deg);
-  }
-  34% {
-    transform: rotate(-6deg);
-  }
-  40% {
-    transform: rotate(3deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stepper__btn--nudge {
-    animation: none;
-  }
-}
-.stepper__btn {
-  width: var(--step-size);
-  height: var(--step-size);
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
-  font: 700 calc(var(--step-size) * 0.5) / 1 var(--font-text);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-.stepper__btn:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--yellow);
-  transform: translateY(-2px);
-}
-.stepper__btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.stepper__count {
-  display: grid;
-  place-items: center;
-  height: var(--step-size);
-  min-width: 2ch;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: calc(var(--step-size) * 0.9);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Fichas: medio + texto corto */
@@ -5112,4 +5285,107 @@ h3 {
   .game-hero .g-content {
     padding-bottom: 4.5rem;
   }
+}
+
+/* ---------------------------------------------------------------- modelos 3D
+   La página del link de un modelo (/models/, /es/modelos/, models.js): la ficha
+   corta, el inicio de sesión y el botón de descarga. */
+.model-gate {
+  max-width: 34rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.model-gate [hidden] {
+  display: none !important;
+}
+
+.model-gate__model {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.model-gate__cover {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: none;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: var(--paper-2);
+}
+
+.model-gate__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.model-gate__meta {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.model-gate__status {
+  margin: 0;
+}
+
+.model-gate__status--error {
+  color: var(--red);
+}
+
+.model-gate__form,
+.model-gate__ready {
+  display: grid;
+  gap: 1rem;
+}
+
+.model-gate__form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.model-gate__form input {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--white);
+  color: var(--text);
+}
+
+.model-gate__form input:focus {
+  outline: none;
+  border-color: var(--yellow-deep);
+  box-shadow: 0 0 0 3px rgba(249, 182, 6, 0.25);
+}
+
+.model-gate .btn {
+  justify-self: start;
+}
+
+.model-gate__hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.model-gate__link {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 0.35rem;
+  text-decoration: underline;
+  cursor: pointer;
 }

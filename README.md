@@ -5,27 +5,72 @@ dependencias: HTML, un CSS y un JS.
 
 ## Estructura
 
-| Archivo | Página | Origen |
-| --- | --- | --- |
-| `index.html` | Producto | página 1 del diseño `ATL_Webfinal.pdf` |
-| `juegos.html` | Juegos | catálogo y una página por juego (`juegos/<slug>/`), generados con `python tools/build_juegos.py` desde `tools/juegos.json` (textos tomados de los `metadata.json` de la app) |
-| `ecosistema.html` | Ecosistema | página 2 del diseño |
-| `sobre-nosotros.html` | Sobre nosotros | página 3 del diseño |
-| `user-manual.html` | Manual de usuario y avisos de seguridad | contenido propio |
-| `privacy-policy.html` | Política de privacidad | contenido propio |
-| `delete-account-guide.html` | Guía para eliminar la cuenta | contenido propio |
+El sitio es bilingüe: **inglés en la raíz** (idioma principal) y **español en `/es/`**.
+Cada página es un `index.html` dentro de su carpeta:
 
-Cada página tiene además una copia idéntica en su carpeta (`ecosistema/index.html`,
-etc.) para que la URL funcione sin `.html`. **Al editar una página hay que copiarla
-a su carpeta**:
+| Inglés | Español | Página | Origen |
+| --- | --- | --- | --- |
+| `index.html` | `es/index.html` | Producto | página 1 del diseño `ATL_Webfinal.pdf` |
+| `games/` | `es/juegos/` | Juegos | catálogo y una página por juego (`games/<slug>/`, `es/juegos/<slug>/`), generados con `python tools/build_juegos.py` desde `tools/juegos.json` (textos tomados de los `metadata.json` de la app; los de inglés, en el bloque `"en"` de cada juego) |
+| `ecosystem/` | `es/ecosistema/` | Ecosistema | página 2 del diseño |
+| `about-us/` | `es/sobre-nosotros/` | Sobre nosotros | página 3 del diseño |
+| `user-manual/` | `es/manual-de-usuario/` | Manual de usuario y avisos de seguridad | contenido propio |
+| `privacy-policy/` | `es/politica-de-privacidad/` | Política de privacidad | contenido propio |
+| `terms-of-service/` | `es/terminos-de-servicio/` | Términos de servicio de AtlasHub, con el anexo de software de código abierto (`#codigo-abierto` / `#open-source`) | contenido propio; vigentes desde el 9 de noviembre de 2026. Al cambiarlos, actualizar la fecha en los dos idiomas |
+| `delete-account-guide/` | `es/eliminar-cuenta/` | Guía para eliminar la cuenta | contenido propio |
+| `models/` | `es/modelos/` | Bajar un modelo 3D (`?id=<modelo>`) | la puerta del «Link para la computadora» de la app (`OrbixAppHub/MODELOS_3D.md`): inicia sesión contra la API con la cuenta de Atlas y baja el .STL si el modelo está en su biblioteca (`models.js`). Lleva `noindex` y no va al sitemap (`SIN_INDEXAR` en `tools/sitio.py`); en `localhost`, `&api=http://localhost:3030` la prueba contra el backend local |
+
+**Al cambiar un texto hay que cambiarlo en los dos idiomas.** El manual, la
+política de privacidad y los términos de servicio en inglés aclaran que son una
+traducción y que el texto de referencia es el español.
+
+## Idiomas
+
+Lo común a las dos versiones vive en `tools/sitio.py`: las rutas de cada página en
+cada idioma (`RUTAS`), la barra de navegación con el selector de idioma, el pie y
+las direcciones viejas (`REDIRECCIONES`). En cada página la barra, el pie y los
+`hreflang` van entre marcas (`<!-- barra:inicio -->`, `<!-- pie:inicio -->`,
+`<!-- idiomas:inicio -->`): no se editan a mano, los escribe
 
 ```sh
-for p in juegos ecosistema sobre-nosotros user-manual privacy-policy delete-account-guide; do
-  cp "$p.html" "$p/index.html"
-done
+python tools/build_idiomas.py
 ```
 
-- Las páginas cargan `styles.css`, `script.js` y `atlas3d.js` con `?v=…`. **Al cambiar
+Hay que correrlo después de cambiar la barra o el pie (en `tools/sitio.py`), de
+agregar una página (primero se suma a `RUTAS`) o de cambiar una dirección. El orden
+completo, si se tocan juegos o el FAQ, es:
+
+```sh
+python tools/build_juegos.py && python tools/build_idiomas.py && python tools/build_seo.py
+```
+
+- Cada página declara su idioma (`<html lang>`), su `canonical` y los `hreflang` de
+  las dos versiones más el `x-default` (la inglesa). El `sitemap.xml` repite esos
+  pares.
+- El selector («ES» / «EN») lleva a la misma página en el otro idioma y conserva la
+  sección (`#faq`, `#app`…): las páginas principales usan los mismos `id` en los
+  dos idiomas, también para que la analítica (`section_view`) se pueda comparar.
+- **No hay redirección automática por idioma del navegador.** Google rastrea casi
+  siempre desde Estados Unidos y sin idioma: si se redirigiera, no vería la versión
+  en español. Cada persona elige con el selector y Google muestra en cada búsqueda
+  la versión del idioma de quien busca gracias a los `hreflang`.
+- Los textos que escriben `script.js`, `render-test.js` (epígrafes de los videos) y
+  `analytics.js` (aviso de cookies) salen en el idioma de `<html lang>`.
+- **Direcciones viejas**: antes el sitio estaba sólo en español en la raíz
+  (`/juegos/`, `/ecosistema/`, `/sobre-nosotros/`…). `build_idiomas.py` escribe en
+  esas rutas páginas que redirigen a su versión nueva (en `/es/`). GitHub Pages no
+  permite redirecciones 301, así que son un `meta refresh` inmediato con
+  `canonical`, que Google trata como redirección permanente; conservan los
+  parámetros (`?utm_source=…`). `user-manual`, `privacy-policy` y
+  `delete-account-guide` mantienen su dirección (ahora en inglés; Google Play
+  enlaza la política de privacidad y la guía para eliminar la cuenta).
+- **Titulares en SVG**: el diseño compone algunos titulares en Brillante y el
+  estudio los entregó vectorizados, en español (`assets/titulos/`). En inglés van
+  como texto en Playfair (`.hero__title--text`, `.story__title`,
+  `.mission__title--text`, `.steps-head__title`), marcados con `PENDIENTE` hasta
+  que lleguen los SVG en inglés.
+
+- Las páginas cargan `styles.css` y `script.js` con `?v=…`. **Al cambiar
   alguno de esos archivos hay que subir ese número en todas las páginas**; si no, el
   navegador puede seguir usando la versión vieja guardada.
 - `styles.css` — sistema de diseño completo (tokens, bandas, componentes y las
@@ -36,6 +81,14 @@ done
   rosca para diseñar fichas propias (23 × 23 × 11 mm); la baja el botón «Descargar modelo»
   de «Tus fichas, nuestra base». Si se actualiza, conviene mantener el nombre y corregir
   el peso que muestra el botón.
+- **Atlas Studio** se descarga desde Ecosistema, al final de su sección (`#creadores`,
+  debajo de «Guías para creadores»; el bloque tiene `id="studio"`). El botón de Windows apunta a
+  `https://api.atlas-64.com/v1/studio-downloads/latest`, que el backend redirige siempre al
+  instalador más nuevo: publicar una versión de Studio no pide tocar el sitio. macOS y Linux van
+  deshabilitados («Próximamente» / «Coming soon») hasta que haya instalador; para habilitarlos,
+  cambiar el `<span class="store-btn store-btn--soon">` por un `<a class="store-btn">` con
+  `…/latest?platform=macos` o `?platform=linux`, en las dos páginas. El clic se mide como
+  `descargar_studio` (`script.js`).
 
 ## Sistema de diseño
 
@@ -101,7 +154,7 @@ Buscar `PENDIENTE` en los `.html`:
 3. Las respuestas del FAQ están redactadas a partir del manual y de la lista de
    juegos nativos de la marca: conviene revisarlas antes de publicar.
 
-`user-manual.html` tiene además su propia lista de datos pendientes en un comentario
+`es/manual-de-usuario/index.html` (y su versión en inglés) tiene además su propia lista de datos pendientes en un comentario
 al inicio del archivo.
 
 ## Estructura del hero
@@ -155,45 +208,31 @@ el póster.
 ## AtlasHub
 
 La app se descarga desde Google Play y, en iPhone, desde la beta de TestFlight. Los
-enlaces están en la sección «La app» de Ecosistema (`/ecosistema/#app`); el pie de
-todas las páginas lleva ahí. `descargar/index.html` ya no es una página: redirige a esa
+enlaces están en la sección «La app» de Ecosistema (`/ecosystem/#app` y `/es/ecosistema/#app`); el pie de
+todas las páginas lleva ahí. `descargar/index.html` ya no es una página: redirige a la versión en inglés de esa
 sección para que no se rompan enlaces ni códigos QR viejos.
 
-## Escenas 3D del tablero
+## Videos del tablero (prueba)
 
-`atlas3d.js` arma con Three.js (r128, desde jsDelivr) cuatro escenas en `index.html`.
-Cada una es un bloque con `data-atlas3d`:
+Las cuatro escenas de `index.html` y `es/index.html` son videos renderizados (MP4,
+1000 × 1000, 30 fps) en `assets/renders/`, con el fondo ya pintado del color de su
+banda: así se ven igual en todos los navegadores (los WebM con alfa que se probaron
+antes no se veían transparentes en Safari ni en iPhone). Antes eran escenas de
+Three.js (`atlas3d.js` y los modelos de `assets/Models3D/`); se pueden recuperar desde
+git. `render-test.js` reproduce los videos de cada bloque `data-render` mientras se ve
+y sincroniza con el cuadro del video los epígrafes y la burbuja de Atlas Core, con los
+datos de los `*_epigrafes.json` y `*_burbuja.json` del render:
 
-| Valor | Sección | Qué muestra |
+| Valor | Sección | Videos |
 | --- | --- | --- |
-| `juegos` | ¿Qué es Atlas? | Tres juegos en ciclo: el Maze, con el laberinto escondido y un tesoro dorado en el centro (la ficha roja choca una pared y vuelve al inicio; la azul llega al tesoro), con las reglas en el epígrafe; una partida de ajedrez (1. e4 e5 2. Cf3) donde al levantar una pieza se encienden sus casillas posibles; y una arena de casillas grises con el rey en llamas en el centro y tres fichas rojas que lo atacan |
-| `mesa` | Módulos | De 1 a 6 módulos (botones + y −, arranca en 4) que arman un mapa de rol de ejemplo |
-| `modulo` | Atlas Core | Atlas Core espera separado, se acerca y se conecta al borde del módulo una sola vez (se enciende la fila del borde). La conexión arranca cuando se ve al menos el 60 % de la escena, y se repite si la escena sale de pantalla y vuelve. Después se repite: una ficha se apoya, la lámina blanca de Atlas Core se pone rosa al leerla, el tablero dice su nombre en una burbuja ("Red Piece!", `FICHA_NAMES`) y una ola de luz lo recorre. Cada vuelta lee una ficha de otro color |
-| `ficha` | Fichas | La ficha se enrosca en la base, se desenrosca, sale y entra otra de otro color |
+| `juegos` | ¿Qué es Atlas? (amarillo) | `maze_amarillo.mp4` y `ajedrez_amarillo.mp4`, en ciclo |
+| `mesa` | Módulos (papel) | `role_mapper_papel.mp4` |
+| `modulo` | Atlas Core (tinta) | `atlas_core_tinta.mp4`, con la burbuja ("Red Piece!"…) |
+| `ficha` | Fichas (papel) | `ficha_papel.mp4` |
 
-- Todos los modelos están en `assets/Models3D/`.
-- El modelo es `assets/Models3D/atlas64_modulo.glb`, exportado de Fusion 360 (1,4 MB, en
-  metros, Y arriba). Cada casilla es un nodo `celda_x_y` con su propio material: x es
-  la columna y y la fila desde el borde opuesto al botón y al USB-C.
-- Los colores del pogo pin, los contactos y el botón se cambian en el código
-  (`RECOLOR`), no en el `.glb`. Las casillas apagadas son `#a9cbf9` y las encendidas,
-  rosa `#ff4fa3`.
-- La ficha es `assets/Models3D/ficha_roja.glb` (comprimida con meshopt, por eso se carga
-  también `meshopt_decoder.js`) y la base, `assets/Models3D/base_con_rosca.glb`. Si la ficha
-  no carga, el Maze usa una figura genérica hecha en código (`makePiece`). Los otros
-  colores de ficha (`FICHA_COLORS`) se pintan en el código sobre el mismo modelo.
-- Las piezas de ajedrez son `assets/Models3D/ajedrez.glb`: un nodo por pieza (`Peon`,
-  `Torre`, `Caballero`, `Alfil`, `Reina`, `Rey`), comprimido con meshopt. Salen de los STL
-  de `WoloLabs/ChessSet` (en mm, Z arriba) con `tools/convert_chess.py`, que los pasa a
-  metros con Y arriba y los reduce a 3.000–7.000 caras; después
-  `gltf-transform meshopt ajedrez_raw.glb ajedrez.glb`. El color de cada bando se pone
-  en el código. El caballo del modelo mira hacia −x.
-- Atlas Core es `assets/Models3D/modulo_nfc.glb`, con el mismo origen que el módulo:
-  cargado en 0,0,0 queda acoplado al borde del USB-C.
-- Three.js y los modelos se descargan apenas termina de cargar la página. Mientras
-  tanto cada bloque muestra un loader de su mismo tamaño con el porcentaje descargado
-  (`NEEDS` dice qué modelos espera cada escena), y la escena aparece recién cuando
-  tiene todo. Sin WebGL queda la imagen de respaldo que trae cada bloque.
+- Si cambia el color de una banda (`--yellow`, `--ink`, `--paper`), hay que volver a
+  renderizar sus videos con ese fondo: si no, se ve el borde del recuadro.
+
 - Las secciones con `band--fit` ocupan una pantalla y su contenido entra entero debajo
   de la barra (probado en 1366 × 768, 1440 × 900 y 390 × 844). En el celular, Cómo
   funciona y la caja pasan a ser carruseles horizontales. Los que llevan `data-autoplay`
@@ -202,9 +241,6 @@ Cada una es un bloque con `data-atlas3d`:
   animada: el título se enciende en 8 columnas, como las casillas del tablero, y
   después aparece el resto (`.enter-body`). `script.js` agrega `.is-in` al llegar a la
   sección. Sin JavaScript o con movimiento reducido, todo está visible desde el inicio.
-- Todas usan una vista isométrica fija, sin giro, y corren a `SPEED` (1,5) veces la
-  velocidad de su guion. `view.zoom` acerca la cámara en cada escena y
-  `view.mobileZoom` la acerca más en el celular, donde las escenas van de borde a borde.
 
 ## Ver el sitio en local
 
@@ -221,9 +257,11 @@ python -m http.server 8080
   vale.
 - **`robots.txt`**: todo es público, y nombra a los bots de buscadores y de IA
   (Google, Bing, OpenAI, Anthropic, Perplexity, Apple) para que quede explícito.
-- **`sitemap.xml`** y el **JSON-LD de la portada** (empresa, producto y FAQ) los
-  genera `python tools/build_seo.py`. Hay que correrlo después de agregar una
-  página, de tocar el FAQ o de correr `tools/build_juegos.py`. **El producto
+  Las redirecciones no se bloquean: Google tiene que poder leerlas.
+- **`sitemap.xml`** (con los `hreflang` de cada página) y el **JSON-LD de las dos
+  portadas** (empresa, producto y FAQ, cada uno en su idioma) los genera
+  `python tools/build_seo.py`. Hay que correrlo después de agregar una página, de
+  tocar el FAQ o de correr `tools/build_juegos.py`. **El producto
   (`Product`) no se declara mientras no haya precio definido**: Google exige
   precio o reseñas y, si falta, Search Console lo marca como error crítico.
   Cuando esté el precio, completar `PRICE` y `CURRENCY` en `build_seo.py`
@@ -231,10 +269,12 @@ python -m http.server 8080
 - Las fichas de juego llevan su JSON-LD (`VideoGame`) desde la plantilla de
   `tools/build_juegos.py`. Juegos, Ecosistema y Sobre nosotros tienen un
   `BreadcrumbList` escrito a mano.
-- **`llms.txt`** y **`llms-full.txt`**: lo que leen los asistentes de IA (ChatGPT,
+- **`llms.txt`** y **`llms-full.txt`** (en inglés; en español, `es/llms.txt` y
+  `es/llms-full.txt`): lo que leen los asistentes de IA (ChatGPT,
   Claude, Perplexity) para entender Atlas y recomendarlo. También los genera
   `tools/build_seo.py`: el texto fijo (qué es, fichas, Atlas Studio, para quién es)
-  está en `tools/llms_base.md` y los juegos salen de `tools/juegos.json`;
+  está en `tools/llms_base.md` (inglés) y `tools/llms_base.es.md` (español), y los
+  juegos salen de `tools/juegos.json`;
   `llms-full.txt` suma las reglas completas de cada juego. **La IA de Google no lee
   estos archivos**: usa el texto visible y el JSON-LD, por eso el FAQ de la portada
   repite lo importante (rol, ajedrez, familias, Atlas Studio, fichas).
