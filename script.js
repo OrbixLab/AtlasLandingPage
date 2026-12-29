@@ -402,7 +402,7 @@
     }
   });
 
-  // Medición: los clics que importan van a GA4 y Clarity (analytics.js define
+  // Medición: los clics que importan van a GA4, Clarity y Meta (analytics.js define
   // window.atlasTrack; si no cargó o no tiene IDs, esto no hace nada).
   // analytics.js carga en paralelo: lo que pase antes queda en espera hasta que
   // termina de cargar la página.
@@ -432,7 +432,10 @@
     } else if (href.indexOf("AtlasPiecesBase.stl") !== -1) {
       track("descargar_stl", where);
     } else if (href.indexOf("studio-downloads") !== -1) {
-      track("descargar_studio", where); // el instalador de Atlas Studio (Windows)
+      where.platform = (href.match(/platform=(\w+)/) || [])[1] || "";
+      track("descargar_studio", where); // el instalador de Atlas Studio
+    } else if (/#creadores$/.test(href) || href.indexOf("wololabs.com/guides") !== -1) {
+      track("click_studio", where); // interés en crear juegos: posible diseñador
     } else if (link.hasAttribute("data-youtube")) {
       track("video_play", { video: link.getAttribute("data-youtube"), page: location.pathname });
     } else if (/instagram\.com|youtube\.com|tiktok\.com|discord\.|linkedin\.com|x\.com/.test(href)) {

@@ -30,7 +30,7 @@ SELLER = {"@type": "Organization", "name": "WOLO Labs", "url": "https://wololabs
 # Product, así que con PRICE = None el producto no se declara en el JSON-LD (Search
 # Console lo marcaría como error crítico). El precio tiene que figurar también en
 # el texto visible de la página (está en el FAQ, «¿Dónde puedo conseguir Atlas?»).
-PRICE = 250
+PRICE = 285
 CURRENCY = "USD"
 
 T = {

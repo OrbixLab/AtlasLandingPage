@@ -54,7 +54,7 @@ The Atlas HUB store is open to independent creators, who can publish their games
 {{OTRA_VERSION}}
 ## Kickstarter campaign and contact
 
-- Atlas 64 is launching soon on Kickstarter, priced at 250 USD during the campaign. To get notified at launch, sign-up is open at https://presale.atlas-64.com/
+- Atlas 64 is launching soon on Kickstarter, priced at 285 USD plus shipping during the campaign. To get notified at launch, sign-up is open at https://presale.atlas-64.com/
 - Email: admin@wololabs.com
 - Instagram: https://www.instagram.com/atlas64_/
 - YouTube: https://www.youtube.com/@WoloLabs

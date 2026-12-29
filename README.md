@@ -265,7 +265,7 @@ python -m http.server 8080
   (`Product`) no se declara mientras no haya precio definido**: Google exige
   precio o reseñas y, si falta, Search Console lo marca como error crítico.
   Cuando esté el precio, completar `PRICE` y `CURRENCY` en `build_seo.py`
-  (p. ej. `250` y `"USD"`), correrlo y publicar.
+  (p. ej. `285` y `"USD"`), correrlo y publicar.
 - Las fichas de juego llevan su JSON-LD (`VideoGame`) desde la plantilla de
   `tools/build_juegos.py`. Juegos, Ecosistema y Sobre nosotros tienen un
   `BreadcrumbList` escrito a mano.
@@ -278,13 +278,18 @@ python -m http.server 8080
   `llms-full.txt` suma las reglas completas de cada juego. **La IA de Google no lee
   estos archivos**: usa el texto visible y el JSON-LD, por eso el FAQ de la portada
   repite lo importante (rol, ajedrez, familias, Atlas Studio, fichas).
-- **Analítica**: `analytics.js` carga Google Analytics 4 y Microsoft Clarity. Los
-  dos IDs están al principio del archivo (buscar `ANALYTICS_ID`); con los valores
+- **Analítica**: `analytics.js` carga Google Analytics 4, Microsoft Clarity y el pixel de Meta. Los
+  tres IDs están al principio del archivo (buscar `ANALYTICS_ID`); con los valores
   de ejemplo no se carga nada, y en local tampoco. Los eventos propios los manda
   `script.js`: `click_registro` (botones «Regístrate ahora» hacia el funnel de Kickstarter, presale.atlas-64.com), `descargar_stl`, `video_play` (play en el video promocional), `click_social`, `click_app`,
-  `click_juego`, `faq_open` y `section_view` (cada sección con `id` que cruza el
+  `click_juego`, `click_studio` (links a la sección de Atlas Studio y a las guías), `descargar_studio`, `faq_open` y `section_view` (cada sección con `id` que cruza el
   centro de la pantalla, una vez por página). La política de privacidad (sección 11)
   explica qué se mide.
+- **Pixel de Meta**: además de `PageView`, recibe `SignUpClick` (`click_registro`),
+  `StudioInterest` (`click_studio`), `StudioDownload`, `VideoPlay`, `DownloadSTL`,
+  `ViewGames` (el catálogo) y `ViewGame` (cada juego, con el slug en
+  `content_name`; no es `ViewContent` porque ese ya lo manda presale con el mismo pixel). La equivalencia está en `META_EVENTS`, en `analytics.js`.
+  `SignUpClick` es el clic, no el registro: el registro se mide en el funnel.
 - **Reseñas**: están en `tools/resenas.json` (nombre, lugar, puntaje de 1 a 5, fecha
   y texto). `tools/build_seo.py` arma con ellas el carrusel de la portada (antes
   del FAQ) y, **sólo con las reales**, las reseñas y el promedio del producto para
@@ -296,6 +301,7 @@ python -m http.server 8080
   apagada): apagada no se genera ni manda reseñas a Google.
 - **Aviso de cookies**: también lo arma `analytics.js` (estilos en `.cookie-bar`).
   Hasta que la persona acepta, GA4 funciona sin cookies con el modo de
-  consentimiento de Google y Clarity no se carga; al aceptar se activan las dos.
-  La elección queda en `localStorage` (`atlas-cookies`). Cualquier elemento con
+  consentimiento de Google, y Clarity y el pixel de Meta no se cargan; al aceptar se
+  activan los tres. La elección queda en `localStorage` (`atlas-cookies` y, para la
+  publicidad, `atlas-cookies-ads`). Cualquier elemento con
   `data-cookie-settings` vuelve a abrir el aviso (está en la política de privacidad).
