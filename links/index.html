@@ -5,22 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atlas 64 · Links</title>
     <meta name="description" content="Atlas 64: links." />
-    <!-- La página de la bio de Instagram. No va en tools/sitio.py: es una sola para los
-         dos idiomas y no lleva barra ni pie. Los links se editan en WoloCenter >
+    <!-- La página de la bio de Instagram. No va en tools/sitio.py: va sólo en inglés
+         y no lleva barra ni pie. Los links se editan en WoloCenter >
          Marketing > Links de la bio, no acá. -->
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://atlas-64.com/links/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Atlas 64" />
-    <meta property="og:description" content="La consola modular de juegos de mesa." />
+    <meta property="og:description" content="The modular board game console." />
     <meta property="og:image" content="https://atlas-64.com/assets/cta-tablero.jpg" />
     <meta property="og:url" content="https://atlas-64.com/links/" />
     <meta name="theme-color" content="#f9b606" />
     <link rel="icon" href="/favicon.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://idvhdouistiqsrwmmwzf.supabase.co" crossorigin />
-    <!-- Antes que analytics.js: el aviso de cookies sale en el idioma de <html lang> -->
-    <script>if (/^es/i.test(navigator.language)) document.documentElement.lang = "es"</script>
     <script src="/analytics.js?v=20261230-1" async></script>
     <link rel="stylesheet" href="/styles.css?v=20261230-1" />
     <style>
@@ -37,12 +35,8 @@
         flex-direction: column;
       }
       .bio__logo {
-        width: 11rem;
-        margin: 0 auto;
-      }
-      .bio__tagline {
-        margin: 0.75rem 0 2rem;
-        text-align: center;
+        width: min(100%, 20rem);
+        margin: 0 auto 2.25rem;
       }
       .bio__list {
         list-style: none;
@@ -110,20 +104,19 @@
   </head>
   <body>
     <main class="bio">
-      <h1 style="margin: 0"><img class="bio__logo" src="/assets/wordmark-atlas-dark.png" alt="Atlas 64" width="1200" height="326" /></h1>
-      <p class="bio__tagline" data-es="El mapa de mundos">The map of worlds</p>
+      <h1 style="margin: 0"><img class="bio__logo" src="/assets/logo-atlas64-en-dark.png" alt="Atlas 64 — The map of worlds" width="1280" height="246" /></h1>
       <!-- De respaldo: se ven sólo si no se pueden leer los de WoloCenter (o no hay ninguno visible) -->
       <ul class="bio__list" data-bio aria-busy="true">
-        <li><a class="bio__link" href="https://atlas-64.com/" data-es-href="https://atlas-64.com/es/" data-id="respaldo-web" target="_blank" rel="noopener"><strong data-es="🎲 Conocé Atlas 64">🎲 Discover Atlas 64</strong></a></li>
-        <li><a class="bio__link" href="https://atlas-64.com/games/" data-es-href="https://atlas-64.com/es/juegos/" data-id="respaldo-juegos" target="_blank" rel="noopener"><strong data-es="♟️ Mirá los juegos">♟️ See the games</strong></a></li>
+        <li><a class="bio__link" href="https://atlas-64.com/" data-id="respaldo-web" target="_blank" rel="noopener"><strong>🎲 Discover Atlas 64</strong></a></li>
+        <li><a class="bio__link" href="https://atlas-64.com/games/" data-id="respaldo-juegos" target="_blank" rel="noopener"><strong>♟️ See the games</strong></a></li>
         <li><a class="bio__link" href="https://discord.gg/shCFQZnz2" data-id="respaldo-discord" target="_blank" rel="noopener"><strong>💬 Discord</strong></a></li>
         <li><a class="bio__link" href="https://www.youtube.com/@WoloLabs" data-id="respaldo-youtube" target="_blank" rel="noopener"><strong>▶️ YouTube</strong></a></li>
       </ul>
       <p class="bio__foot">
-        <a href="/privacy-policy/" data-es="Privacidad" data-es-href="/es/politica-de-privacidad/">Privacy</a>
-        <button type="button" data-cookie-settings data-es="Cookies">Cookies</button>
+        <a href="/privacy-policy/">Privacy</a>
+        <button type="button" data-cookie-settings>Cookies</button>
       </p>
     </main>
-    <script src="/links/links.js?v=20261230-1"></script>
+    <script src="/links/links.js?v=20261230-2"></script>
   </body>
 </html>

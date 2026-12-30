@@ -21,7 +21,7 @@ Cada página es un `index.html` dentro de su carpeta:
 | `models/` | `es/modelos/` | Bajar un modelo 3D (`?id=<modelo>`) | la puerta del «Link para la computadora» de la app (`OrbixAppHub/MODELOS_3D.md`): inicia sesión contra la API con la cuenta de Atlas y baja el .STL si el modelo está en su biblioteca (`models.js`). Lleva `noindex` y no va al sitemap (`SIN_INDEXAR` en `tools/sitio.py`); en `localhost`, `&api=http://localhost:3030` la prueba contra el backend local |
 
 **`links/`** es la página de la bio de Instagram y queda fuera de la tabla (y de `RUTAS`):
-una sola para los dos idiomas, sin barra ni pie y con `noindex`. Los links **se editan en
+sólo en inglés, sin barra ni pie y con `noindex`. Los links **se editan en
 WoloCenter > Marketing > Links de la bio**; `links/links.js` los lee de Supabase al abrir la
 página. Los escritos en `links/index.html` son de respaldo: se ven sólo si esa lectura falla
 o no hay ningún link visible. Cada clic se mide como `click_bio` (en Meta, `BioLinkClick`,

@@ -15,15 +15,6 @@
 
   var list = document.querySelector("[data-bio]");
 
-  if (document.documentElement.lang === "es") {
-    document.querySelectorAll("[data-es]").forEach(function (el) {
-      el.textContent = el.getAttribute("data-es");
-    });
-    document.querySelectorAll("[data-es-href]").forEach(function (el) {
-      el.href = el.getAttribute("data-es-href");
-    });
-  }
-
   // Los textos los escribe una persona: van siempre con textContent, nunca como HTML
   function item(link) {
     if (!/^https?:\/\//i.test(link.url)) return null;
