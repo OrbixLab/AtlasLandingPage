@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas 64 · Links</title>
+    <meta name="description" content="Atlas 64: links." />
+    <!-- La página de la bio de Instagram. No va en tools/sitio.py: es una sola para los
+         dos idiomas y no lleva barra ni pie. Los links se editan en WoloCenter >
+         Marketing > Links de la bio, no acá. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://atlas-64.com/links/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Atlas 64" />
+    <meta property="og:description" content="La consola modular de juegos de mesa." />
+    <meta property="og:image" content="https://atlas-64.com/assets/cta-tablero.jpg" />
+    <meta property="og:url" content="https://atlas-64.com/links/" />
+    <meta name="theme-color" content="#f9b606" />
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://idvhdouistiqsrwmmwzf.supabase.co" crossorigin />
+    <!-- Antes que analytics.js: el aviso de cookies sale en el idioma de <html lang> -->
+    <script>if (/^es/i.test(navigator.language)) document.documentElement.lang = "es"</script>
+    <script src="/analytics.js?v=20261230-1" async></script>
+    <link rel="stylesheet" href="/styles.css?v=20261230-1" />
+    <style>
+      body {
+        background: var(--yellow);
+      }
+      .bio {
+        max-width: 34rem;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: clamp(2.5rem, 9vh, 5rem) 1.25rem 3rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .bio__logo {
+        width: 11rem;
+        margin: 0 auto;
+      }
+      .bio__tagline {
+        margin: 0.75rem 0 2rem;
+        text-align: center;
+      }
+      .bio__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.85rem;
+      }
+      .bio__list[aria-busy="true"] {
+        visibility: hidden;
+      }
+      .bio__link {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 4rem;
+        padding: 0.8rem 1.25rem;
+        border-radius: var(--radius);
+        background: var(--ink);
+        color: var(--text-on-dark);
+        text-align: center;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        transition: background-color 0.2s ease;
+      }
+      .bio__link:hover {
+        background: #383838;
+      }
+      .bio__link:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .bio__link strong {
+        font-size: 1.08rem;
+      }
+      .bio__link span {
+        margin-top: 0.15rem;
+        font-size: 0.9rem;
+        color: #c9c9c9;
+      }
+      .bio__foot {
+        margin: auto 0 0;
+        padding-top: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem 1.25rem;
+        font-size: 0.85rem;
+      }
+      .bio__foot a,
+      .bio__foot button {
+        padding: 0.4rem 0;
+        border: 0;
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      /* El aviso de cookies va fijo abajo: deja lugar para llegar al último link */
+      body:has(.cookie-bar:not([hidden])) .bio {
+        padding-bottom: 15rem;
+      }
+    </style>
+    <noscript><style>.bio__list[aria-busy="true"] { visibility: visible; }</style></noscript>
+  </head>
+  <body>
+    <main class="bio">
+      <h1 style="margin: 0"><img class="bio__logo" src="/assets/wordmark-atlas-dark.png" alt="Atlas 64" width="1200" height="326" /></h1>
+      <p class="bio__tagline" data-es="El mapa de mundos">The map of worlds</p>
+      <!-- De respaldo: se ven sólo si no se pueden leer los de WoloCenter (o no hay ninguno visible) -->
+      <ul class="bio__list" data-bio aria-busy="true">
+        <li><a class="bio__link" href="https://atlas-64.com/" data-es-href="https://atlas-64.com/es/" data-id="respaldo-web" target="_blank" rel="noopener"><strong data-es="🎲 Conocé Atlas 64">🎲 Discover Atlas 64</strong></a></li>
+        <li><a class="bio__link" href="https://atlas-64.com/games/" data-es-href="https://atlas-64.com/es/juegos/" data-id="respaldo-juegos" target="_blank" rel="noopener"><strong data-es="♟️ Mirá los juegos">♟️ See the games</strong></a></li>
+        <li><a class="bio__link" href="https://discord.gg/shCFQZnz2" data-id="respaldo-discord" target="_blank" rel="noopener"><strong>💬 Discord</strong></a></li>
+        <li><a class="bio__link" href="https://www.youtube.com/@WoloLabs" data-id="respaldo-youtube" target="_blank" rel="noopener"><strong>▶️ YouTube</strong></a></li>
+      </ul>
+      <p class="bio__foot">
+        <a href="/privacy-policy/" data-es="Privacidad" data-es-href="/es/politica-de-privacidad/">Privacy</a>
+        <button type="button" data-cookie-settings data-es="Cookies">Cookies</button>
+      </p>
+    </main>
+    <script src="/links/links.js?v=20261230-1"></script>
+  </body>
+</html>

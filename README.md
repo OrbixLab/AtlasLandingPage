@@ -20,6 +20,14 @@ Cada página es un `index.html` dentro de su carpeta:
 | `delete-account-guide/` | `es/eliminar-cuenta/` | Guía para eliminar la cuenta | contenido propio |
 | `models/` | `es/modelos/` | Bajar un modelo 3D (`?id=<modelo>`) | la puerta del «Link para la computadora» de la app (`OrbixAppHub/MODELOS_3D.md`): inicia sesión contra la API con la cuenta de Atlas y baja el .STL si el modelo está en su biblioteca (`models.js`). Lleva `noindex` y no va al sitemap (`SIN_INDEXAR` en `tools/sitio.py`); en `localhost`, `&api=http://localhost:3030` la prueba contra el backend local |
 
+**`links/`** es la página de la bio de Instagram y queda fuera de la tabla (y de `RUTAS`):
+una sola para los dos idiomas, sin barra ni pie y con `noindex`. Los links **se editan en
+WoloCenter > Marketing > Links de la bio**; `links/links.js` los lee de Supabase al abrir la
+página. Los escritos en `links/index.html` son de respaldo: se ven sólo si esa lectura falla
+o no hay ningún link visible. Cada clic se mide como `click_bio` (en Meta, `BioLinkClick`,
+con el texto del link en `content_name`) y suma uno al contador anónimo que se ve en
+WoloCenter, haya aceptado o no las cookies.
+
 **Al cambiar un texto hay que cambiarlo en los dos idiomas.** El manual, la
 política de privacidad y los términos de servicio en inglés aclaran que son una
 traducción y que el texto de referencia es el español.
@@ -287,7 +295,7 @@ python -m http.server 8080
   explica qué se mide.
 - **Pixel de Meta**: además de `PageView`, recibe `SignUpClick` (`click_registro`),
   `StudioInterest` (`click_studio`), `StudioDownload`, `VideoPlay`, `DownloadSTL`,
-  `ViewGames` (el catálogo) y `ViewGame` (cada juego, con el slug en
+  `BioLinkClick` (`click_bio`, en `links/`), `ViewGames` (el catálogo) y `ViewGame` (cada juego, con el slug en
   `content_name`; no es `ViewContent` porque ese ya lo manda presale con el mismo pixel). La equivalencia está en `META_EVENTS`, en `analytics.js`.
   `SignUpClick` es el clic, no el registro: el registro se mide en el funnel.
 - **Reseñas**: están en `tools/resenas.json` (nombre, lugar, puntaje de 1 a 5, fecha

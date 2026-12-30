@@ -95,6 +95,7 @@
     descargar_studio: "StudioDownload",
     video_play: "VideoPlay",
     descargar_stl: "DownloadSTL",
+    click_bio: "BioLinkClick", // links/: a qué link va cada persona desde la bio
   };
 
   // Lo que se cuenta con sólo entrar: el catálogo y cada juego. El slug es el mismo
